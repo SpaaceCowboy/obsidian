@@ -43,3 +43,4 @@ Community platform for discovering and publishing agentic coding tools: skills, 
 - 2026-11-01: Moved to the new [[TermSpace VPS]] and deployed web + API at https://termspace.dev (blog deferred). Old sslip.io preview on the Insight VPS retired.
 - 2026-11-03: Google sign-in enabled in production: `GOOGLE_CLIENT_ID` added to the server `.env`, web image rebuilt so the public ID is inlined, `api`/`web` recreated. Button renders on `/account` with no console errors; API rejects a bogus credential with 401. Real Google account sign-in still needs the owner.
 - 2026-11-04: Google sign-in now uses the site's own secondary button, with Google's iframe invisible over it; deployed v.3 at 985f1a2. Real account sign-in still pending.
+- 2026-11-04: New navbar mark (`t|` tile) and block-mark favicon are live (v.3 at 55942de); the footer wordmark is unchanged.
