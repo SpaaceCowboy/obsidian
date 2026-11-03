@@ -24,7 +24,7 @@ Community platform for discovering and publishing agentic coding tools: skills, 
 
 ## Status
 
-- Live at https://termspace.dev (web + API; blog not deployed). Email and Google sign-in remain disabled; public access does not establish full launch readiness.
+- Live at https://termspace.dev (web + API; blog not deployed). Google sign-in is enabled; email delivery and the blog remain disabled. Public access does not establish full launch readiness.
 - Remaining work is tracked in the repo: `pending.md`, `readiness.md`, `changelog.md`.
 
 ## Deployment
@@ -41,3 +41,4 @@ Community platform for discovering and publishing agentic coding tools: skills, 
 - 2026-10-31: Design direction phase 1 committed on branch v.3 (not pushed): navy/paper tokens, 12px controls / 16px cards, light panel shadows, pill chips, pastel tints, shared components; `apps/web/DESIGN.md` rewritten from "The Datasheet" to "Paper & Signal" (inspired by anicards.ir, not copied).
 - 2026-11-01: Creator moderation notifications implemented and verified locally on v.3 (not pushed): in-app bell with unread count, optional decision email behind the Settings preference, migration `202611010002`. Design phase 1 was pushed with the later branch commits. Local demo data restored; web/API/db left running.
 - 2026-11-01: Moved to the new [[TermSpace VPS]] and deployed web + API at https://termspace.dev (blog deferred). Old sslip.io preview on the Insight VPS retired.
+- 2026-11-03: Google sign-in enabled in production: `GOOGLE_CLIENT_ID` added to the server `.env`, web image rebuilt so the public ID is inlined, `api`/`web` recreated. Button renders on `/account` with no console errors; API rejects a bogus credential with 401. Real Google account sign-in still needs the owner.
