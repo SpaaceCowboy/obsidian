@@ -1,8 +1,8 @@
 ---
 type: project
 status: active
-version: Midori Android v0.2.25 (code 36)
-next:
+version: Midori Android v0.2.26 (code 37)
+next: Add the Android OAuth client in Google Cloud, test the real Google account picker on a phone, then configure Gmail SMTP to enable password reset.
 due:
 repo: https://github.com/SpaaceCowboy/project-insight
 local: C:\Users\shayan\Documents\ChatGPT\insight-android\project-insight
@@ -19,13 +19,15 @@ Midori (formerly Insight), a tile-swapping puzzle game. Each colour moves in its
 | Android app (Kotlin + Jetpack Compose) | `Documents\ChatGPT\insight-android\project-insight` |
 | Online backend (TypeScript + PostgreSQL) | `server/` in the Android repo → runs on [[Insight Online]] |
 
-- APK download: https://13.140.89.146/INSIGHT-online.apk?v=0.2.25
+- APK download: https://13.140.89.146/INSIGHT-online.apk?v=0.2.26
 - Private test, no billing, not on the Play Store yet.
 - Release notes: `DEPLOYMENT.md` in the Android repo.
 
 ## Tasks
 
 - [ ] Check v0.2.18 gestures and haptics on a physical phone; this was not covered by release validation.
+- [ ] Add the Android OAuth client in Google Cloud for package `com.insightpuzzle.app` and release SHA-1 `B9:1D:DA:64:02:61:F0:5F:E1:F3:89:90:AE:B7:F0:88:CE:A3:D2:D0`, then test the real Google account picker on a phone.
+- [ ] Configure Gmail SMTP and set `MAIL_DELIVERY_MODE=smtp` on [[Insight Online]] to enable password reset in the app.
 - [x] Rebuild the Android app with the 206-level campaign (studio levels included) and run `testDebugUnitTest` on [[Insight VPS]]. Done in v0.2.20 (2026-11-01).
 
 ## Release verification
@@ -52,3 +54,4 @@ Run Android emulators on [[Insight VPS]] only, never on the local PC (user prefe
 - 2026-11-01: Midori v0.2.21 (code 32) published, APK-only (backend untouched, service not restarted): username refusals move to one line under the username box, Login/Create account stays muted until the needed boxes are filled, a puzzle entered from outside a game lifts and settles its board, screens reserve the navigation bar's room while the gesture handle hides, and empty bookmark/follow/created lists lose their placeholder line. Build fix added the `ExperimentalLayoutApi` opt-in; two device tests now read the live screen instead of assuming old geometry. VPS checks passed: 63 unit tests, 22 preview, four compact 360x640/200% checks, signed v0.2.20→v0.2.21 upgrade with identical preferences. Public SHA-256 74ce9112…42174d634. Physical-phone checks remain outstanding.
 - 2026-11-02: Midori v0.2.22–v0.2.24 (codes 33–35) published APK-only: glued slurs refused and a quieter chrome, two trial looks plus an alternative launcher icon, then a fix for Options crashing below API 31 and for the keyboard keeping the navigation handle. Backend untouched.
 - 2026-11-02: Midori v0.2.25 (code 36) published APK-only: Home shows the campaign's solved total on Journey and Designed/Solved on Worlds for signed-in players, the trial looks leave Options, the alternative icon is applied when the app is left so the task survives, and Worlds keeps its keys under the keyboard. VPS checks passed: 63 unit tests, 22 preview, four compact 360x640/200% checks, an Android 8 icon switch that kept the process, and a signed v0.2.24→v0.2.25 upgrade with identical preferences. Public SHA-256 3ff61f37…e84de1eb9. Physical-phone checks remain outstanding.
+- 2026-11-04: Midori v0.2.26 (code 37) and matching backend deployed: Google sign-in with a chosen username, email password reset (hidden until SMTP), and guest Journey progress moved into the first account. Server migration 011 adds `users.google_sub`; Web OAuth client ID is configured in app and server, but the Android OAuth client and real account-picker test remain. Email delivery is disabled, so the app correctly hides Forgot password. VPS checks passed: 63 Android unit tests, the 31-test device suite against an isolated fixture, 19 server unit and 26 integration tests. Public SHA-256 00ac99d7…1df83848.
