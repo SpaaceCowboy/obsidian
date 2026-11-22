@@ -1,8 +1,8 @@
 ---
 type: project
 status: active
-version: Midori Android v0.2.30 (code 41)
-next: Add the Android OAuth client in Google Cloud, test the real Google account picker on a phone, then configure Gmail SMTP to enable password reset.
+version: Midori Android v0.2.33 (code 44)
+next: Build the real Worlds purchase screen and Google Play Billing verification (the showcase video is done); then the Android OAuth client and Gmail SMTP.
 due:
 repo: https://github.com/SpaaceCowboy/project-insight
 local: C:\Users\shayan\Documents\ChatGPT\insight-android\project-insight
@@ -19,7 +19,7 @@ Midori (formerly Insight), a tile-swapping puzzle game. Each colour moves in its
 | Android app (Kotlin + Jetpack Compose) | `Documents\ChatGPT\insight-android\project-insight` |
 | Online backend (TypeScript + PostgreSQL) | `server/` in the Android repo → runs on [[Insight Online]] |
 
-- APK download: https://13.140.89.146/INSIGHT-online.apk?v=0.2.30
+- APK download: https://13.140.89.146/INSIGHT-online.apk?v=0.2.33
 - Website: https://www.midoripuzzle.com on Vercel, deployed from the repo's `web` branch; it serves `/.well-known/assetlinks.json` so shared puzzle links (`/p/<code>`) open the app.
 - Private test, no billing, not on the Play Store yet.
 - Release notes: `DEPLOYMENT.md` in the Android repo.
@@ -58,3 +58,4 @@ Run Android emulators on [[Insight VPS]] only, never on the local PC (user prefe
 - 2026-11-02: Midori v0.2.25 (code 36) published APK-only: Home shows the campaign's solved total on Journey and Designed/Solved on Worlds for signed-in players, the trial looks leave Options, the alternative icon is applied when the app is left so the task survives, and Worlds keeps its keys under the keyboard. VPS checks passed: 63 unit tests, 22 preview, four compact 360x640/200% checks, an Android 8 icon switch that kept the process, and a signed v0.2.24→v0.2.25 upgrade with identical preferences. Public SHA-256 3ff61f37…e84de1eb9. Physical-phone checks remain outstanding.
 - 2026-11-04: Midori v0.2.26 (code 37) and matching backend deployed: Google sign-in with a chosen username, email password reset (hidden until SMTP), and guest Journey progress moved into the first account. Server migration 011 adds `users.google_sub`; Web OAuth client ID is configured in app and server, but the Android OAuth client and real account-picker test remain. Email delivery is disabled, so the app correctly hides Forgot password. VPS checks passed: 63 Android unit tests, the 31-test device suite against an isolated fixture, 19 server unit and 26 integration tests. Public SHA-256 00ac99d7…1df83848.
 - 2026-11-12: Midori v0.2.30 (code 41) and matching backend deployed. Journey replaced by the 100 puzzles of the online account `Levels`; migration 013 reset everyone's Journey progress (204 rows) and Journey badges (14), with XP, accounts and other badges kept; older APKs' progress imports are now ignored. Added share pictures with `https://www.midoripuzzle.com/p/<code>` links (verified App Links; `assetlinks.json` on the Vercel site from the `web` branch), a Worlds guide and first-time tips, a plush tile option, a dark alternative icon, smoother puzzle swaps, and nav-bar and haptics fixes. VPS checks passed: 79 unit tests, 34 preview and 34 online device tests; 38 server unit and 30 integration tests ran locally. Firebase release 27252lt740jpo. Public SHA-256 1b788607…0e8d3ca48e. Physical-phone checks remain outstanding.
+- 2026-11-22: Midori v0.2.33 (code 44) and matching backend deployed (v0.2.31/v0.2.32 are in DEPLOYMENT.md; v0.2.32 made Worlds a purchase). Worlds without the purchase now plays a 14.5 s showcase loop (filmed on the user's Galaxy A17 from a local seeded server through a debug-only `showcase` build with an in-app gesture autopilot) with translated captions and a Purchase button; Worlds' player list shows every player; players without Worlds can open their own profile again (its puzzle list had answered 403 and bounced them to the preview); restart/Clear haptic 7 ms. Next was: Android OAuth client, Google picker test, Gmail SMTP. Firebase release 5vbr3fgepmfr0. Public SHA-256 cc23f82f…9d747a140.
