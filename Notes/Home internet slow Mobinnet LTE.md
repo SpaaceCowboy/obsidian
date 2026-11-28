@@ -32,6 +32,8 @@ Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses 178.22.122.1
 ```
 
 Band tests on 2026-11-28 ~19:45: band 3 = 0.7–1.3 Mbps; band 40 (TDD, PCI 112) = 0.27 Mbps + 6% loss; band 7 (PCI 487) = 1.5–2.4 Mbps, 0% loss.
+Network is actually MCI (432-11) via national roaming, not Mobinnet's own network. Serving tower MCI eNB 90749, about 0.5 km north (CellMapper estimate).
+Don't cell-lock: locking to MCI eNB 91520 PCI 179 / EARFCN 1423 gave "No Service". Undo with SET_LOCK_LTE_CELL_MODE actionlte=0, then reboot.
 If internet dies (band 7 down): re-enable band 3 in router UI → Network → Band lock, or restore the backup.
 
 ## Verify
