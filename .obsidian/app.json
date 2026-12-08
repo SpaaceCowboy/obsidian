@@ -1,3 +1,7 @@
 {
-  "attachmentFolderPath": "09 Attachments"
+  "attachmentFolderPath": "Attachments",
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "root",
+  "showInlineTitle": true,
+  "promptDelete": false
 }

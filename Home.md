@@ -1,37 +1,93 @@
 # Home
 
-Main dashboard for daily work, active delivery, operational knowledge, and durable decisions.
+Capture anything into [[Inbox]]. Sort it during the weekly review.
 
-## Start here
+## Coming up (next 14 days)
 
-- [[01 Daily Notes/2026-09-17|Today’s daily note]]
-- [[Projects MOC|Active projects]]
-- [[05 Decisions/Decisions Index|Recent decisions]]
-- [[06 Meetings/Meetings Index|Meeting notes]]
+```base
+filters:
+  or:
+    - 'due <= today() + "14d"'
+    - 'renews <= today() + "14d"'
+views:
+  - type: table
+    name: Upcoming
+    order:
+      - file.name
+      - type
+      - due
+      - renews
+      - next
+```
 
-## Work hubs
+## Active projects
 
-- [[Development MOC|Technical fixes and development]]
-- [[Brokerage Operations MOC|Broker operations]]
-- [[Website & SEO MOC|Website and SEO work]]
-- [[AI Tools MOC|AI coding tools]]
-- [[Server & Infrastructure MOC|Server and VPS notes]]
+```base
+filters:
+  and:
+    - file.inFolder("Projects")
+    - 'status != "done"'
+    - 'status != "dropped"'
+views:
+  - type: table
+    name: Projects
+    order:
+      - file.name
+      - status
+      - next
+      - due
+    sort:
+      - property: status
+        direction: ASC
+      - property: due
+        direction: ASC
+```
 
-## Knowledge maps
+## What runs where
 
-- [[Areas MOC]]
-- [[Resources MOC]]
+```base
+filters:
+  and:
+    - file.inFolder("Services")
+views:
+  - type: table
+    name: Services
+    order:
+      - server
+      - file.name
+      - status
+      - url
+      - port
+    sort:
+      - property: server
+        direction: ASC
+```
 
-## Capture
+## Servers
 
-- Put unprocessed material in `00 Inbox`.
-- Use [[07 Templates/Daily Note Template|Daily Note Template]] for daily planning.
-- Promote outcomes into project, decision, meeting, resource, or technical-fix notes.
+```base
+filters:
+  and:
+    - file.inFolder("Servers")
+views:
+  - type: table
+    name: Servers
+    order:
+      - file.name
+      - provider
+      - ip
+      - os
+      - cost
+      - renews
+```
 
-## Weekly review
+## Weekly review (~10 min)
 
-- [ ] Process `00 Inbox`
-- [ ] Review active projects and next actions
-- [ ] Capture decisions that should outlive a daily note
-- [ ] Close or reschedule stale tasks
-- [ ] Archive completed or inactive material
+- Empty [[Inbox]] into projects, services or notes
+- Update `status` and `next` on each active project
+- Check *Coming up* above
+- Set finished projects to `status: done`
+
+---
+Status values: `idea` · `active` · `waiting` · `done` · `dropped`
+Never store passwords, keys or tokens here. Point to the password manager entry instead.
