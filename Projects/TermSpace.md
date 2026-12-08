@@ -12,11 +12,11 @@ Community platform for discovering and publishing agentic coding tools: skills, 
 
 ## Apps
 
-| App | Stack | Port |
-|---|---|---|
-| `apps/web` | Public catalog and creator platform (Next.js) | 3000 |
-| `apps/blog` | Staff-run blog (Next.js) | 3001 |
-| `apps/api` | Express + Prisma + PostgreSQL | 4001 |
+| App         | Stack                                         | Port |
+| ----------- | --------------------------------------------- | ---- |
+| `apps/web`  | Public catalog and creator platform (Next.js) | 3000 |
+| `apps/blog` | Staff-run blog (Next.js)                      | 3001 |
+| `apps/api`  | Express + Prisma + PostgreSQL                 | 4001 |
 
 ## Team
 
